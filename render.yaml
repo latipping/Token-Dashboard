@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: tokenboard
+    runtime: node
+    plan: starter
+    buildCommand: node --check server.mjs
+    startCommand: node server.mjs
+    envVars:
+      - key: NODE_VERSION
+        value: 22.22.0
+      - key: DASHBOARD_PASSWORD
+        sync: false
+      - key: DATA_DIR
+        value: /var/data/tokenboard
+    disk:
+      name: tokenboard-data
+      mountPath: /var/data
+      sizeGB: 1

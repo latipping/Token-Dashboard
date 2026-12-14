@@ -3,22 +3,10 @@ const names=['OpenAI','Gemini'],colors=['#7055ed','#20bba5'],fmt=n=>n.toLocaleSt
 const icon=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=icon(e.dataset.i))
 const logos=['<img alt="OpenAI" src="data:image/svg+xml;base64,PHN2ZyBmaWxsPSJjdXJyZW50Q29sb3IiIGZpbGwtcnVsZT0iZXZlbm9kZCIgaGVpZ2h0PSIxZW0iIHN0eWxlPSJmbGV4Om5vbmU7bGluZS1oZWlnaHQ6MSIgdmlld0JveD0iMCAwIDI0IDI0IiB3aWR0aD0iMWVtIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjx0aXRsZT5PcGVuQUk8L3RpdGxlPjxwYXRoIGQ9Ik05LjIwNSA4LjY1OHYtMi4yNmMwLS4xOS4wNzItLjMzMy4yMzgtLjQyOGw0LjU0My0yLjYxNmMuNjE5LS4zNTcgMS4zNTYtLjUyMyAyLjExNy0uNTIzIDIuODU0IDAgNC42NjIgMi4yMTIgNC42NjIgNC41NjYgMCAuMTY3IDAgLjM1Ny0uMDI0LjU0N2wtNC43MS0yLjc1OWEuNzk3Ljc5NyAwIDAwLS44NTYgMGwtNS45NyAzLjQ3M3ptMTAuNjA5IDguOFYxMi4wNmMwLS4zMzMtLjE0My0uNTctLjQyOS0uNzM3bC01Ljk3LTMuNDczIDEuOTUtMS4xMThhLjQzMy40MzMgMCAwMS40NzYgMGw0LjU0MyAyLjYxN2MxLjMwOS43NiAyLjE4OSAyLjM3OCAyLjE4OSAzLjk0OCAwIDEuODA4LTEuMDcgMy40NzMtMi43NiA0LjE2M3pNNy44MDIgMTIuNzAzbC0xLjk1LTEuMTQyYy0uMTY3LS4wOTUtLjIzOS0uMjM4LS4yMzktLjQyOFY1Ljg5OWMwLTIuNTQ1IDEuOTUtNC40NzIgNC41OTEtNC40NzIgMSAwIDEuOTI3LjMzMyAyLjcxMi45MjhMOC4yMyA1LjA2N2MtLjI4NS4xNjYtLjQyOC40MDQtLjQyOC43Mzd2Ni44OTh6TTEyIDE1LjEyOGwtMi43OTUtMS41N3YtMy4zM0wxMiA4LjY1OGwyLjc5NSAxLjU3djMuMzNMMTIgMTUuMTI4em0xLjc5NiA3LjIzYy0xIDAtMS45MjctLjMzMi0yLjcxMi0uOTI3bDQuNjg2LTIuNzEyYy4yODUtLjE2Ni40MjgtLjQwNC40MjgtLjczN3YtNi44OThsMS45NzQgMS4xNDJjLjE2Ny4wOTUuMjM4LjIzOC4yMzguNDI4djUuMjMzYzAgMi41NDUtMS45NzQgNC40NzItNC42MTQgNC40NzJ6bS01LjYzNy01LjMwM2wtNC41NDQtMi42MTdjLTEuMzA4LS43NjEtMi4xODgtMi4zNzgtMi4xODgtMy45NDhBNC40ODIgNC40ODIgMCAwMTQuMjEgNi4zMjd2NS40MjNjMCAuMzMzLjE0My41NzEuNDI4LjczOGw1Ljk0NyAzLjQ0OS0xLjk1IDEuMTE4YS40MzIuNDMyIDAgMDEtLjQ3NiAwem0tLjI2MiAzLjljLTIuNjg4IDAtNC42NjItMi4wMjEtNC42NjItNC41MTkgMC0uMTkuMDI0LS4zOC4wNDctLjU3bDQuNjg2IDIuNzFjLjI4Ni4xNjcuNTcxLjE2Ny44NTYgMGw1Ljk3LTMuNDQ4djIuMjZjMCAuMTktLjA3LjMzMy0uMjM3LjQyOGwtNC41NDMgMi42MTZjLS42MTkuMzU3LTEuMzU2LjUyMy0yLjExNy41MjN6bTUuODk5IDIuODNhNS45NDcgNS45NDcgMCAwMDUuODI3LTQuNzU2QzIyLjI4NyAxOC4zMzkgMjQgMTUuODQgMjQgMTMuMjk2YzAtMS42NjUtLjcxMy0zLjI4Mi0xLjk5OC00LjQ0OC4xMTktLjUuMTktLjk5OS4xOS0xLjQ5OCAwLTMuNDAxLTIuNzU5LTUuOTQ3LTUuOTQ2LTUuOTQ3LS42NDIgMC0xLjI2LjA5NS0xLjg4LjMxQTUuOTYyIDUuOTYyIDAgMDAxMC4yMDUgMGE1Ljk0NyA1Ljk0NyAwIDAwLTUuODI3IDQuNzU3QzEuNzEzIDUuNDQ3IDAgNy45NDUgMCAxMC40OWMwIDEuNjY2LjcxMyAzLjI4MyAxLjk5OCA0LjQ0OC0uMTE5LjUtLjE5IDEtLjE5IDEuNDk5IDAgMy40MDEgMi43NTkgNS45NDYgNS45NDYgNS45NDYuNjQyIDAgMS4yNi0uMDk1IDEuODgtLjMwOWE1Ljk2IDUuOTYgMCAwMDQuMTYyIDEuNzEzeiI+PC9wYXRoPjwvc3ZnPg==">','<svg aria-label="Gemini" viewBox="0 0 24 24"><defs><linearGradient id="blue" x2="1" y2="1"><stop stop-color="#ee556a"/><stop offset=".46" stop-color="#8174f3"/><stop offset=".75" stop-color="#3688fa"/><stop offset="1" stop-color="#42d8ca"/></linearGradient></defs><path fill="url(#blue)" d="M12 0Q13 11 24 12Q13 13 12 24Q11 13 0 12Q11 11 12 0"/></svg>']
-let seed=876
-const rand=()=> (seed=seed*16807%2147483647)/2147483647
-const demo=[]
-for(let i=179;i>=0;i--){
- const scale=(.46+rand()*.64)*(i<30?1.14:1)*(i%7===3?.65:1)
- ;['GPT-4o','GPT-4o mini','Gemini 2.5 Pro','Gemini 2.5 Flash','GPT-4.1'].forEach((model,j)=>{
- const n=Math.round([41000,21500,28900,15000,8300][j]*scale*(.52+rand())),input=Math.round(n*(.58+rand()*.22))
- demo.push({date:iso(today-i),provider:names[+(j===2||j===3)],model,input,output:n-input,requests:Math.ceil(n/580)})
- })
-}
-let saved=JSON.parse(localStorage.getItem('usage')||'null'),visible=[]
+let saved=[],visible=[],current={connected:[]}
 const sum=a=>a.reduce((x,y)=>x+y,0)
 function render(){
- const n=+$('days').value, data=saved||demo
- $('mode').textContent=saved?'Saved data':'Demo data'
- $('summary').textContent=saved?'Saved API usage · '+[...new Set(data.map(r=>r.provider))].join(' and '):'Monitor your API token usage across providers.'
+ const n=+$('days').value, data=saved
  const dates=Array.from({length:2*n},(_,i)=>iso(today-2*n+i+1)), byDate=new Map(dates.map(d=>[d,[0,0]]))
  for(const r of data)if(byDate.has(r.date))byDate.get(r.date)[names.indexOf(r.provider)]+=r.input+r.output
  visible=data.filter(r=>r.date>=dates[n]&&r.date<=dates.at(-1))
@@ -64,57 +52,81 @@ function render(){
 const fields=['date','provider','model','input','output','requests']
 function csv(rows,file){
  const link=document.createElement('a')
- link.href=URL.createObjectURL(new Blob([[fields.join(','),...rows.map(r=>fields.map(k=>r[k]).join(','))].join('\n')],{type:'text/csv'}))
+ link.href=URL.createObjectURL(new Blob([[fields.join(','),...rows.map(r=>fields.map(k=>'"'+String(r[k]).replace(/^[=+@-]/,"'$&").replaceAll('"','""')+'"').join(','))].join('\n')],{type:'text/csv'}))
  link.download=file+'.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000)
 }
 $('download').onclick=()=>csv(visible,(saved?'usage':'demo-usage')+'-'+$('days').value+'d')
-$('sample').onclick=e=>{e.preventDefault();csv([{...demo.at(-1),provider:'Gemini',model:'gemini-2.5-flash'}],'template')}
-$('manage').onclick=()=>{$('loaded').textContent=saved?'Saved sources · '+[...new Set(saved.map(r=>r.provider))].join(', '):'Showing sample data.';$('status').textContent='';$('modal').showModal()}
+const has=k=>current.connected.includes(k)
+const activeAI=()=>has('admin')?'admin':'openai'
+const offline='Start the Node server to connect keys. See the repository README for setup.'
+let serial=0
+async function api(path,payload){
+ if(location.protocol!=='https:'&&!['localhost','127.0.0.1'].includes(location.hostname))throw Error('Use HTTPS or localhost to connect keys.')
+ const r=await fetch('/api/'+path,payload?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)}:{cache:'no-store'})
+ if(!r.headers.get('content-type')?.includes('application/json'))throw Error(offline)
+ const data=await r.json()
+ if(!r.ok)throw Error(data)
+ return data
+}
+function connections(){
+ $('aiStatus').textContent=has('admin')?current.error|| (current.pending?'Syncing…':'Admin key connected'):has('openai')?'Project key saved · waiting for routed calls or reporting usage':'Disconnected'
+ $('gStatus').textContent=has('gemini')?'Key saved · usage recorded on successful routed calls':'Disconnected'
+ $('aiClear').hidden=!has(activeAI())
+ $('gClear').hidden=!has('gemini')
+ $('aiRoute').hidden=!has('openai')
+ $('gRoute').hidden=!has('gemini')
+ $('aiRoute').textContent='OpenAI SDK base URL · '+location.origin+'/openai/v1'
+ $('gRoute').textContent='Google Gen AI SDK base URL · '+location.origin+'/gemini'
+ $('routing').hidden=!has('openai')&&!has('gemini')
+ $('token').value=current.token||''
+}
+async function update(){
+ if(Math.floor(Date.now()/day)!==today)return location.reload()
+ const id=++serial
+ try{
+  const data=await api('status')
+  if(id!==serial)return
+  current=data
+  saved=data.rows
+  $('mode').textContent=!data.connected.length?'Set up':data.error?'Sync error':data.pending?'Syncing':'Tracking'
+  $('summary').textContent=[has('admin')?('OpenAI · '+(data.synced?'last sync '+new Date(data.synced).toLocaleString():'waiting for sync')):has('openai')?'OpenAI · routed calls':'',has('gemini')?'Gemini · routed calls':''].filter(Boolean).join('   /   ')||'Select API keys to start automatic tracking.'
+  $('state').textContent=data.error||(!saved.length&&data.connected.length&&!data.pending?'No usage received yet. Project keys only count calls routed through this server.':'')
+  connections()
+  render()
+ }catch(e){$('state').textContent=e.message;$('mode').textContent='Offline';$('summary').textContent='Automatic updates unavailable.'}
+}
+$('kind').onchange=()=>$('help').textContent=$('kind').value==='admin'?'Sync organization completions every 5 minutes. Requires an OpenAI organization admin key.':'Change your client’s base URL and key after connecting. Only routed calls count.'
+$('manage').onclick=()=>{
+ $('status').textContent=''
+ $('kind').value=has('openai')?'openai':'admin'
+ $('kind').onchange()
+ $('modal').showModal()
+}
 document.querySelector('.close').onclick=()=>$('modal').close()
-$('modal').onclose=()=>{$('file').value=''}
-function save(rows){
- if(!rows.length)throw Error('No usage records found.')
- for(const r of rows){
- if(!names.includes(r.provider)||!/^\d{4}-\d\d-\d\d$/.test(r.date)||!Number.isFinite(Date.parse(r.date))||new Date(r.date).toISOString().slice(0,10)!==r.date||typeof r.model!=='string'||!(/^[a-z0-9][a-z0-9 ._:/()-]{0,180}$/i.test(r.model)))throw Error('Check the date, provider and model in your file.')
- for(const k of fields.slice(3)){
- if(!/^\d+$/.test(r[k])||!Number.isSafeInteger(+r[k]))throw Error('Token counts and requests must be whole numbers.')
- r[k]=+r[k]
- }
- }
- const sources=new Set(rows.map(r=>r.provider)),next=[...(saved||[]).filter(r=>!sources.has(r.provider)),...rows]
- localStorage.setItem('usage',JSON.stringify(next));saved=next;$('provider').selectedIndex=0;$('modal').close();render()
+$('modal').onclose=()=>{$('aiKey').value=$('gKey').value='';$('token').type='password';$('reveal').textContent='Show token'}
+$('reveal').onclick=()=>{
+ const show=$('token').type==='password'
+ $('token').type=show?'text':'password'
+ $('reveal').textContent=show?'Hide token':'Show token'
 }
-$('file').onchange=async e=>{
+async function change(kind,input,clear=false){
+ const key=clear?'':$(input).value.trim()
+ if(!clear&&!key)return $('status').textContent='Enter a key to connect.'
+ if(has(kind==='gemini'?kind:activeAI())&&!confirm('Clear stored usage for this provider and '+(clear?'disconnect':'replace the key')+'?'))return
  try{
- const f=e.target.files[0];if(!f)return
- const raw=(await f.text()).trim()
- if(raw.startsWith('[')||raw.startsWith('{')){
- save([JSON.parse(raw)].flat().map(r=>{
- const u=r.usageMetadata
- if(!u)throw Error('Missing Gemini usageMetadata.')
- const input=u.promptTokenCount??0
- return {provider:'Gemini',date:r.createTime?new Date(r.createTime).toISOString().slice(0,10):r.date||iso(today),model:r.modelVersion||r.model||'Gemini',input,output:u.totalTokenCount!=null?u.totalTokenCount-input:(u.candidatesTokenCount||0)+(u.thoughtsTokenCount||0),requests:1}
- }))
- }else{
- const [header,...lines]=raw.split(/\r?\n/)
- if(header!==fields.join(','))throw Error('Use the CSV template column names and order.')
- save(lines.filter(Boolean).map(l=>Object.fromEntries(l.split(',').map((v,i)=>[fields[i],v.trim()]))))
- }
- }catch(err){$('status').textContent=err.message;e.target.value=''}
+  await api('keys',{kind,key})
+  $(input).value=''
+  $('status').textContent=clear?'Disconnected.':kind==='admin'?'Sync started.':'Key saved. Complete client setup below.'
+  await update()
+ }catch(e){$('status').textContent=e.message}
 }
-$('reset').onclick=()=>{if(saved&&!confirm('Remove all saved usage from this browser?'))return;localStorage.removeItem('usage');saved=null;$('modal').close();$('provider').selectedIndex=0;render()}
+$('aiConnect').onclick=()=>change($('kind').value,'aiKey')
+$('gConnect').onclick=()=>change('gemini','gKey')
+$('gClear').onclick=()=>change('gemini','gKey',true)
+$('aiClear').onclick=()=>change(activeAI(),'aiKey',true)
 for(const id of ['interval','provider','days'])$(id).onchange=render
-$('when').max=$('when').value=iso(today)
-$('manual').onsubmit=e=>{
- e.preventDefault()
- const r={date:$('when').value,model:$('model').value.trim()||'All models',provider:$('source').value,input:$('inCount').value,output:$('outCount').value,requests:$('requests').value}
- try{
- if(r.date<iso(today-89))throw Error('Choose a date within the last 90 days.')
- if(r.date<iso(today-Number($('days').value)+1))$('days').value='90'
- save([...(saved||[]),r])
- $('feedback').textContent=''
- for(const id of ['inCount','outCount','requests'])$(id).value=''
- }catch(err){$('feedback').textContent=err.message}
-}
 window.onresize=render
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)update()})
 render()
+update()
+setInterval(()=>{if(!document.hidden)update()},5000)
