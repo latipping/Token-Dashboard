@@ -130,3 +130,58 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)update()})
 render()
 update()
 setInterval(()=>{if(!document.hidden)update()},5000)
+
+// A manual check never reloads a tab or clears the user's offline data.
+document.addEventListener("click", async event => {
+  const button = event.target.closest?.("#refreshNow");
+  if (!button || button.disabled) return;
+  const status = document.getElementById("appUpdateStatus");
+  if (!/^https?:$/.test(location.protocol)) {
+    status.textContent = "Open the hosted app to check for updates.";
+    return;
+  }
+  const controller = new AbortController();
+  const deadline = setTimeout(() => controller.abort(), 20000);
+  button.disabled = true;
+  status.textContent = "Checking for updates…";
+  try {
+    const current = document.querySelector('meta[name="tokenboard-version"]').content;
+    async function readVersion(token) {
+      const url = new URL("./", location.href);
+      url.searchParams.set("app-check", token);
+      const response = await fetch(url, {
+        cache: "no-store", redirect: "error", mode: "same-origin", signal: controller.signal
+      });
+      if (!response.ok) throw Error("App unavailable");
+      const text = await response.text();
+      const version = text.match(/<meta name="tokenboard-version" content="(\d+\.\d+(?:\.\d+)?)"/)?.[1];
+      if (!version) throw Error("Unrecognised release");
+      return version;
+    }
+    const latest = await readVersion(String(Date.now()));
+    if (latest === current) {
+      status.textContent = "Up to date · v" + current;
+      return;
+    }
+    if (latest.localeCompare(current, "en", {numeric: true}) < 0) {
+      status.textContent = "This copy is newer than the hosted version.";
+      return;
+    }
+    if (!button.isConnected) return;
+    if (!button.isConnected || controller.signal.aborted) return;
+    status.textContent = "Version " + latest + " is available. Save any changes before opening it. ";
+    const open = document.createElement("button");
+    open.type = "button";
+    open.className = button.className;
+    open.textContent = "Open update";
+    open.onclick = async () => {
+      if (open.isConnected) location.reload();
+    };
+    status.append(open);
+  } catch {
+    status.textContent = "Couldn’t check for updates. Check your connection and try again.";
+  } finally {
+    clearTimeout(deadline);
+    button.disabled = false;
+  }
+});
